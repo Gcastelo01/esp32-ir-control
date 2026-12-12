@@ -37,7 +37,7 @@ firmware/ir_remote/    sketch Arduino (abre direto na Arduino IDE)
   logging.*            logs em memória (buffer circular)
   secrets.example.h    modelo; copie para secrets.h (ignorado pelo Git)
 docs/                  PWA (GitHub Pages)
-scripts/               setup.sh, build.sh, flash.sh (versões fixadas em common.sh)
+scripts/               setup.sh, build.sh, flash.sh, ota.sh (versões fixadas em common.sh)
 ```
 
 ## Versões fixadas
@@ -162,8 +162,9 @@ Não há retorno do projetor, então "enviado" não garante que ele recebeu o co
 3. Toque em **Abrir painel de manutenção** (`http://IP/`). O Chrome avisa que a página "não é segura" e pede o login
    `MAINT_USER`/`MAINT_PASS`.
 4. Páginas disponíveis: `/` (resumo), `/health` (JSON), `/logs`, `/api/logs`, `/ota`.
-5. Para atualizar, rode `./scripts/build.sh` e envie `build/ir_remote/ir_remote.ino.bin` em `/ota`. O ESP32 reinicia
-   sozinho no fim.
+5. Para atualizar, rode `./scripts/ota.sh esp32-ir.local` (ou o IP). O script compila se precisar e envia o firmware
+   para `/update` com o login de manutenção, sem expor a senha na linha de comando. Também dá para enviar
+   `build/ir_remote/ir_remote.ino.bin` pela página `/ota`. O ESP32 reinicia sozinho no fim.
 
 O modo de manutenção desliga sozinho após **10 min sem requisições HTTP autenticadas**, mas nunca durante um OTA.
 Uma aba aberta em `/logs`, que recarrega a cada 3 s, conta como uso e mantém a manutenção ligada. Um upload que
@@ -263,15 +264,16 @@ Global variables use 52208 bytes (15%) of dynamic memory, leaving 275472 bytes f
 O tamanho, 1,31 MB, ultrapassaria o slot de 1.310.720 bytes da tabela padrão assim que o código crescesse ~3 KB.
 Por isso foi adotada a `min_spiffs`.
 
-## Testes físicos pendentes
+## Testes no hardware
 
-O firmware foi apenas compilado; nada foi testado no hardware:
+Validado no dispositivo real: gravação via USB, pareamento com PIN e envio dos comandos IR ao projetor.
 
-- pareamento com PIN no Chrome Android, reconexão e bond após reinício;
-- recepção dos 15 comandos pelo projetor (alcance sem transistor);
+Ainda a observar no uso:
+
+- reconexão e bond após reinício, por períodos longos;
 - coexistência BLE + Wi-Fi durante a manutenção e o OTA;
 - botão BOOT (toque curto / 5 s);
-- instalação da PWA e uso offline a partir do GitHub Pages.
+- instalação da PWA e uso offline a partir do GitHub Pages (depende de publicar o Pages).
 
 ## V1
 
