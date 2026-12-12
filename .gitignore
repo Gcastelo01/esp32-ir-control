@@ -1,0 +1,11 @@
+# Private configuration (copy from secrets.example.h)
+firmware/ir_remote/secrets.h
+
+# Build output and repo-local Arduino libraries — binaries embed secrets
+build/
+.arduino/
+*.bin
+*.elf
+*.map
+
+.vscode/

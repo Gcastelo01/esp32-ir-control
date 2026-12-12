@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>ESP32 IR Remote</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><h1>ESP32 IR Remote</h1><div class="sub">Controle via Bluetooth</div></header>
+<main><div class="remote">
+  <div id="conn" class="status">Desconectado</div>
+  <div id="last" class="status last" aria-live="polite">&nbsp;</div>
+  <button id="connect" class="connect">Conectar</button>
+  <p id="msg" class="msg hidden"></p>
+
+  <section class="row row-3">
+    <button data-i="0" class="btn-round btn-power" aria-label="Power">⏻</button>
+    <button data-i="10" class="btn-round">Input</button>
+    <button data-i="1" class="btn-round">Mute</button>
+  </section>
+  <section class="row row-3">
+    <button data-i="2" class="btn-small">Back</button>
+    <button data-i="11" class="btn-small">Menu</button>
+    <button data-i="12" class="btn-small">Exit</button>
+  </section>
+  <section class="dpad">
+    <button data-i="6" class="up btn-round" aria-label="Cima">▲</button>
+    <button data-i="8" class="left btn-round" aria-label="Esquerda">◀</button>
+    <button data-i="5" class="ok btn-ok">OK</button>
+    <button data-i="9" class="right btn-round" aria-label="Direita">▶</button>
+    <button data-i="7" class="down btn-round" aria-label="Baixo">▼</button>
+  </section>
+  <section class="row row-2">
+    <button data-i="13" class="btn-round">Vol +</button>
+    <button data-i="14" class="btn-round">Vol −</button>
+  </section>
+  <section class="row row-2">
+    <button data-i="3" class="btn-small" aria-label="Play/Pause">⏯</button>
+    <button data-i="4" class="btn-small" aria-label="Avançar">⏩</button>
+  </section>
+
+  <details class="maint">
+    <summary>Manutenção</summary>
+    <div id="mstate" class="mstate">Estado: —</div>
+    <div class="row row-2">
+      <button id="m-on" class="btn-small" disabled>Ativar manutenção Wi‑Fi</button>
+      <button id="m-off" class="btn-small" disabled>Desligar</button>
+    </div>
+    <a id="m-link" class="hidden" href="#" target="_blank" rel="noopener">Abrir painel de manutenção</a>
+    <p class="note">O navegador marcará o painel como “não seguro” (HTTP) e pedirá o login HTTP Basic do dispositivo.</p>
+  </details>
+</div></main>
+<script src="./app.js"></script>
+</body>
+</html>
