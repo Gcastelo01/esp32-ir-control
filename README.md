@@ -22,7 +22,7 @@ Celular (PWA, Web Bluetooth) ──BLE──▶ ESP32-C3 ──GPIO 4──▶ L
 | LED IR | GPIO 4 → resistor de 220 Ω → LED (sem transistor nesta revisão) |
 | Botão BOOT | GPIO 9; o firmware só o lê depois do boot |
 
-Sem transistor, o alcance é limitado pela corrente do GPIO. A PCB com driver está fora do escopo.
+Sem transistor, o alcance é limitado pela corrente do GPIO. A PCB com driver está em [Melhorias futuras](#melhorias-futuras).
 
 ## Estrutura
 
@@ -264,16 +264,37 @@ Global variables use 52208 bytes (15%) of dynamic memory, leaving 275472 bytes f
 O tamanho, 1,31 MB, ultrapassaria o slot de 1.310.720 bytes da tabela padrão assim que o código crescesse ~3 KB.
 Por isso foi adotada a `min_spiffs`.
 
-## Testes no hardware
+## Validação no hardware real (v2.0.0)
 
-Validado no dispositivo real: gravação via USB, pareamento com PIN e envio dos comandos IR ao projetor.
+Confirmado em uso no dispositivo real (ESP32-C3 SuperMini e projetor):
 
-Ainda a observar no uso:
+- os atrasos percebidos na V1 foram eliminados;
+- não há mais perda de comandos;
+- não há mais acionamentos duplicados;
+- o pareamento Bluetooth persiste após desligar completamente a alimentação;
+- o circuito IR original, sem transistor, funciona de forma satisfatória.
 
-- reconexão e bond após reinício, por períodos longos;
-- coexistência BLE + Wi-Fi durante a manutenção e o OTA;
-- botão BOOT (toque curto / 5 s);
-- instalação da PWA e uso offline a partir do GitHub Pages (depende de publicar o Pages).
+Também validados: gravação via USB, pareamento com PIN e envio dos comandos IR.
+
+Sem registro de validação específica: manutenção Wi-Fi e OTA (inclusive a coexistência com BLE), botão BOOT
+(toque curto e 5 s) e uso offline da PWA instalada.
+
+## Limitações conhecidas
+
+- **Alcance do IR:** o LED é alimentado direto pelo GPIO (220 Ω, sem transistor), o que limita a corrente.
+- **Sem retorno do projetor:** "enviado" confirma a emissão do quadro IR, não a recepção.
+- **PIN BLE fixo:** menos forte que um PIN aleatório exibido em tela.
+- **Manutenção sem TLS:** o Basic Auth trafega legível na rede local; use só em rede confiável.
+- **Navegadores:** sem Web Bluetooth no iOS (Safari) e no Firefox.
+- **Binários:** os `.bin` contêm os segredos, por isso nenhuma release os distribui.
+- **Códigos fixos:** os 15 códigos NEC são de um projetor específico e ficam em `ir_codes.h`.
+
+## Melhorias futuras
+
+- **PCB com driver a transistor** para o LED IR, com mais corrente de pulso e mais alcance.
+- Validar e registrar manutenção/OTA, botão BOOT e uso offline da PWA.
+
+As mudanças de cada versão estão no [CHANGELOG.md](CHANGELOG.md).
 
 ## V1
 
